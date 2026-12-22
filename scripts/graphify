@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+# Project wrapper for graphify.
+#
+# The graphify CLI resolves its output directory from the GRAPHIFY_OUT env var,
+# defaulting to ./graphify-out (see graphify/paths.py). This project keeps its
+# knowledge graph in docs/graphify, so this wrapper pins GRAPHIFY_OUT and then
+# execs the real binary. Every subcommand (update, query, path, explain,
+# cluster-only, export, god-nodes, ...) then reads and writes docs/graphify.
+#
+# Usage (from anywhere in the repo):
+#   scripts/graphify update .
+#   scripts/graphify query "how does the health adapter work"
+#   scripts/graphify god-nodes --top 10
+#
+# It cd's to the repo root first so relative path arguments resolve against the
+# project root. Export GRAPHIFY_OUT yourself to override the location.
+
+cd "$(dirname "$0")/.." || exit 1
+: "${GRAPHIFY_OUT:=docs/graphify}"
+export GRAPHIFY_OUT
+exec graphify "$@"

@@ -1,0 +1,9 @@
+.graphify*
+graphify-out
+cache
+
+# Harness
+.github
+.commandcode
+.claude
+.codex
