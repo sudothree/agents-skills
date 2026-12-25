@@ -32,3 +32,6 @@ A hard link created by another user points at a protected file, and the privileg
 - [Vanilla PHP](../../../examples/php/vanilla/a01-broken-access-control/classifications/cwe-65.md)
 - [Laravel](../../../examples/php/laravel/a01-broken-access-control/classifications/cwe-65.md)
 - [Symfony](../../../examples/php/symfony/a01-broken-access-control/classifications/cwe-65.md)
+- [Node.js](../../../examples/javascript/node/a01-broken-access-control/classifications/cwe-65.md)
+- [Next.js](../../../examples/javascript/nextjs/a01-broken-access-control/classifications/cwe-65.md)
+

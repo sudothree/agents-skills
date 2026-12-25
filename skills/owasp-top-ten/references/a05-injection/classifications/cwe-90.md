@@ -29,3 +29,6 @@ The application constructs all or part of an LDAP query from externally influenc
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-90.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-90.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-90.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-90.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-90.md)
+

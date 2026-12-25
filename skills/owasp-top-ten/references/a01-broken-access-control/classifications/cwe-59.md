@@ -33,3 +33,6 @@ The application checks or opens a path that another party can replace with a lin
 - [Vanilla PHP](../../../examples/php/vanilla/a01-broken-access-control/classifications/cwe-59.md)
 - [Laravel](../../../examples/php/laravel/a01-broken-access-control/classifications/cwe-59.md)
 - [Symfony](../../../examples/php/symfony/a01-broken-access-control/classifications/cwe-59.md)
+- [Node.js](../../../examples/javascript/node/a01-broken-access-control/classifications/cwe-59.md)
+- [Next.js](../../../examples/javascript/nextjs/a01-broken-access-control/classifications/cwe-59.md)
+

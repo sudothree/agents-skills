@@ -124,6 +124,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Twig autoescapes by default; avoid `|raw` on request data. Blade escapes `{{ }}`; avoid `{!! !!}` on request data.
 - Use `ldap_escape` with the correct filter flags. Do not use `eval` on request input.
 
+### JavaScript
+
+- Node.js and Next.js use parameterized SQL through `pg` placeholders, `execFile` or `spawn` with argv arrays, and never `eval` or `new Function` on request data.
+- React escapes JSX text by default; do not pass user data to `dangerouslySetInnerHTML` or assign it to `innerHTML`.
+- Validate URLs before using them in `href` or `src`; allow only expected schemes and hosts.
+- Next.js route handlers and server actions are public entry points; validate and authorize input there.
+
 ## Go example
 
 [A05 Go example](../../examples/go/a05-injection/a05-injection.md): concatenated SQL and a shell wrapper, paired with bound parameters, direct argv, and `html/template`.
@@ -137,6 +144,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A05 Vanilla PHP example](../../examples/php/vanilla/a05-injection/a05-injection.md): concatenated SQL, a shell command string, and raw HTML output, paired with bound parameters, `proc_open` argv execution, and `htmlspecialchars` escaping.
 - [A05 Laravel example](../../examples/php/laravel/a05-injection/a05-injection.md): concatenated SQL, a shell command string, and raw HTML output, paired with bound parameters, `Process` argv execution, and escaped Blade output.
 - [A05 Symfony example](../../examples/php/symfony/a05-injection/a05-injection.md): concatenated SQL, a shell command string, and raw HTML output, paired with bound parameters, `Process` argv execution, and escaped Twig output.
+
+## JavaScript examples
+
+- [A05 Node.js example](../../examples/javascript/node/a05-injection/a05-injection.md): concatenated SQL, a shell string, and `eval`, paired with bound placeholders, `execFile` argv, and safe output.
+- [A05 Next.js example](../../examples/javascript/nextjs/a05-injection/a05-injection.md): concatenated SQL, shell interpolation, and raw HTML in Next.js, paired with placeholders, argv execution, and JSX escaping.
+- [A05 React example](../../examples/javascript/react/a05-injection/a05-injection.md): `dangerouslySetInnerHTML`, `innerHTML`, and `javascript:` links, paired with JSX text and URL allowlists.
 
 ## Audit checklist
 

@@ -30,3 +30,7 @@ The application puts user-controllable input into a web page without neutralizin
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-79.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-79.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-79.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-79.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-79.md)
+- [React](../../../examples/javascript/react/a05-injection/classifications/cwe-79.md)
+

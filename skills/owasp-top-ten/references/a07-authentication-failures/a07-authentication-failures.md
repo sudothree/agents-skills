@@ -139,6 +139,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Use a JWT library with an explicit algorithm allowlist and validate `aud`, `iss`, and expiry.
 - Laravel uses the `Auth` guard and session regeneration. Symfony uses the security bundle and session strategy.
 
+### JavaScript
+
+- Node.js and Next.js store passwords with Argon2id, compare uniformly for unknown users, and rate limit login attempts.
+- Set session cookies with `HttpOnly`, `Secure`, and `SameSite`; regenerate the session on login and rotate tokens on logout.
+- Validate token audience, issuer, and expiry on the server; keep refresh tokens out of `localStorage`.
+- React stores short-lived tokens with expiry handling; do not ship default or hardcoded credentials in the bundle.
+
 ## Go example
 
 [A07 Go example](../../examples/go/a07-authentication-failures/a07-authentication-failures.md): a login handler with plain comparison, distinguishable errors, no limits, and a URL session ID, paired with constant-time verification, uniform errors, a limiter, and a rotated session cookie.
@@ -152,6 +159,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A07 Vanilla PHP example](../../examples/php/vanilla/a07-authentication-failures/a07-authentication-failures.md): a login handler with plain hash comparison, distinguishable errors, no limit, and a session ID in the URL, paired with a slow hash verify, uniform errors, a limiter, and a regenerated server-side session cookie.
 - [A07 Laravel example](../../examples/php/laravel/a07-authentication-failures/a07-authentication-failures.md): a login handler with plain hash comparison, distinguishable errors, no limit, and a session ID in the URL, paired with a slow hash verify, uniform errors, a limiter, and a regenerated server-side session cookie.
 - [A07 Symfony example](../../examples/php/symfony/a07-authentication-failures/a07-authentication-failures.md): a login handler with plain hash comparison, distinguishable errors, no limit, and a session ID in the URL, paired with a slow hash verify, uniform errors, a limiter, and a regenerated server-side session cookie.
+
+## JavaScript examples
+
+- [A07 Node.js example](../../examples/javascript/node/a07-authentication-failures/a07-authentication-failures.md): a weak hash compare, distinguishable login errors, and no limit, paired with Argon2id, uniform errors, and rate limiting.
+- [A07 Next.js example](../../examples/javascript/nextjs/a07-authentication-failures/a07-authentication-failures.md): a weak session flow and missing token validation in Next.js, paired with regenerated cookies, rotation, and server checks.
+- [A07 React example](../../examples/javascript/react/a07-authentication-failures/a07-authentication-failures.md): a long-lived token in `localStorage` and client-only password checks, paired with short expiry, logout, and server validation.
 
 ## Audit checklist
 

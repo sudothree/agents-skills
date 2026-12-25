@@ -31,3 +31,7 @@ Input is written into an HTML body without neutralizing the tags and attributes 
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-80.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-80.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-80.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-80.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-80.md)
+- [React](../../../examples/javascript/react/a05-injection/classifications/cwe-80.md)
+

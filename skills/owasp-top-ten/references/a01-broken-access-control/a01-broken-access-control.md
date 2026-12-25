@@ -128,6 +128,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Laravel uses `DB` or Eloquent with `where('user_id', $userId)`. Symfony uses DBAL with a bound parameter.
 - Use `realpath` and a prefix check for request-derived paths, and reject symlinks.
 
+### JavaScript
+
+- Node.js and Next.js enforce ownership and role checks in route handlers and server actions. Do not rely on React route guards or hidden UI.
+- Include the caller or tenant predicate in the same query that loads or changes the record, and return the same generic 404 for missing and forbidden rows.
+- Validate React Router `navigate` and server `redirect` targets against an origin allowlist; reject scheme-relative and external URLs.
+- Keep session and JWT claims server-verified; never trust role, owner, or tenant ids from client state.
+
 ## Go example
 
 [A01 Go example](../../examples/go/a01-broken-access-control/a01-broken-access-control.md): an order lookup by ID that trusts the path parameter, paired with the ownership-scoped query.
@@ -141,6 +148,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A01 Vanilla PHP example](../../examples/php/vanilla/a01-broken-access-control/a01-broken-access-control.md): a PDO order lookup that trusts the query ID, paired with an ownership-scoped query and a denial log.
 - [A01 Laravel example](../../examples/php/laravel/a01-broken-access-control/a01-broken-access-control.md): a Laravel order lookup that trusts `order_id`, paired with an ownership-scoped query and a denial log.
 - [A01 Symfony example](../../examples/php/symfony/a01-broken-access-control/a01-broken-access-control.md): a Symfony controller lookup that trusts `orderId`, paired with an ownership-scoped Doctrine DBAL query and a denial log.
+
+## JavaScript examples
+
+- [A01 Node.js example](../../examples/javascript/node/a01-broken-access-control/a01-broken-access-control.md): an Express order route that trusts the path ID, paired with a caller-scoped query and a denial log.
+- [A01 Next.js example](../../examples/javascript/nextjs/a01-broken-access-control/a01-broken-access-control.md): a Next.js route handler that loads an order by ID without ownership, paired with a session-scoped query and generic 404.
+- [A01 React example](../../examples/javascript/react/a01-broken-access-control/a01-broken-access-control.md): client route gating and a redirect to a query-string target, paired with an allowlisted redirect and a note that the UI guard is not authorization.
 
 ## Audit checklist
 

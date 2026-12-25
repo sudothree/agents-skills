@@ -119,6 +119,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Use a correlation ID field shared with the client-facing error.
 - Keep secrets and `Authorization` headers out of the context array.
 
+### JavaScript
+
+- Node.js and Next.js log authentication outcomes, authorization denials, and validation failures with structured `pino` fields and a correlation ID.
+- Redact or omit tokens, passwords, cookies, and sensitive personal data from logs and error reports.
+- Encode user input before writing it to log fields; never concatenate it into a log line.
+- React: do not log tokens or full API error objects to the console or client telemetry; send only generic events.
+
 ## Go example
 
 [A09 Go example](../../examples/go/a09-security-logging-and-alerting-failures/a09-security-logging-and-alerting-failures.md): raw `fmt.Printf` logging with user input and no event, paired with a structured `slog` security event with fixed fields and a correlation ID.
@@ -132,6 +139,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A09 Vanilla PHP example](../../examples/php/vanilla/a09-security-logging-and-alerting-failures/a09-security-logging-and-alerting-failures.md): a string `error_log` call that includes the password and raw username, paired with a structured Monolog security event with fixed fields and a correlation ID.
 - [A09 Laravel example](../../examples/php/laravel/a09-security-logging-and-alerting-failures/a09-security-logging-and-alerting-failures.md): a string `Log::info` call that includes the password and raw username, paired with a structured Monolog security event with fixed fields and a correlation ID.
 - [A09 Symfony example](../../examples/php/symfony/a09-security-logging-and-alerting-failures/a09-security-logging-and-alerting-failures.md): a string logger call that includes the password and raw username, paired with a structured Monolog security event with fixed fields and a correlation ID.
+
+## JavaScript examples
+
+- [A09 Node.js example](../../examples/javascript/node/a09-security-logging-and-alerting-failures/a09-security-logging-and-alerting-failures.md): logs that include the password and omit auth failures, paired with structured fields, redaction, and an alert counter.
+- [A09 Next.js example](../../examples/javascript/nextjs/a09-security-logging-and-alerting-failures/a09-security-logging-and-alerting-failures.md): a Next.js login handler that logs tokens and raw request bodies, paired with redacted structured logs and security events.
+- [A09 React example](../../examples/javascript/react/a09-security-logging-and-alerting-failures/a09-security-logging-and-alerting-failures.md): a console log of a token and a full error object, paired with generic client telemetry and sensitive-field removal.
 
 ## Audit checklist
 

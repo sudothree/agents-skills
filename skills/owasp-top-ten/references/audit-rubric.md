@@ -84,6 +84,8 @@ One paragraph paraphrased from the CWE description.
 
 Each category reference has a `## CWE coverage` table that lists every CWE on the OWASP page's `List of Mapped CWEs`. The table is a catalog, not the rule-group mapping.
 
+Check the category's `Classification` table first. Use this table only when no rule-group row matches; match the finding's symptom to a CWE Title and prefer the row whose Rule group fits the code.
+
 ```markdown
 | CWE | Title | Status | Rule group | ASVS | File |
 |---|---|---|---|---|---|
@@ -92,10 +94,12 @@ Each category reference has a `## CWE coverage` table that lists every CWE on th
 | CWE-200 | Exposure of Sensitive Information to an Unauthorized Actor | Coverage only | - | ASVS not mapped | [cwe-200](classifications/cwe-200.md) |
 ```
 
+Language examples cover Go, Python, the three PHP stacks, Node.js, and Next.js for every Rule group and Variant CWE. React examples exist only for CWEs that can occur in browser code.
+
 Status values:
 
-- `Rule group`: the CWE is in the category's `## Classification` table and has a rule group, an audit checklist entry, and five language examples.
-- `Variant`: the CWE shares the root cause and fix of a rule-group CWE. The classification file names the primary CWE and has five language examples. It does not add a rule group.
+- `Rule group`: the CWE is in the category's `## Classification` table and has a rule group, an audit checklist entry, and language examples for each supported stack that applies to the CWE.
+- `Variant`: the CWE shares the root cause and fix of a rule-group CWE. The classification file names the primary CWE and has language examples for each supported stack that applies to the CWE. It does not add a rule group.
 - `Coverage only`: no rule group covers the CWE. The classification file has a concrete fix and no examples.
 
 For a finding that maps to a coverage-only CWE, use the row's ASVS value. If the row says `ASVS not mapped`, write `ASVS not mapped`; do not invent an ID.

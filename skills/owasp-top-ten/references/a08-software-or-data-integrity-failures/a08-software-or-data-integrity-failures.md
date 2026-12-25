@@ -117,6 +117,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Verify release artifacts with a pinned SHA-256 checksum or a signature.
 - Laravel uses `Request::getContent()`. Symfony uses `Request::getContent()`.
 
+### JavaScript
+
+- Node.js and Next.js verify webhook HMAC over the raw body with a timestamp window and replay rejection, and parse JSON only with a schema allowlist.
+- React loads third-party scripts with Subresource Integrity or self-hosts them; check `event.origin` and `event.source` before trusting `postMessage`.
+- Do not evaluate or deserialize untrusted data into executable code; avoid untrusted `import()` URLs.
+- Use signed or checksummed artifacts and pin package integrity in the lockfile.
+
 ## Go example
 
 [A08 Go example](../../examples/go/a08-software-or-data-integrity-failures/a08-software-or-data-integrity-failures.md): a webhook handler that decodes and trusts the body, paired with raw-body HMAC verification, a replay window, and bounded decoding.
@@ -130,6 +137,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A08 Vanilla PHP example](../../examples/php/vanilla/a08-software-or-data-integrity-failures/a08-software-or-data-integrity-failures.md): a webhook that `unserialize`s the request body, paired with raw-body HMAC verification, a replay window, bounded decoding, and narrow validation.
 - [A08 Laravel example](../../examples/php/laravel/a08-software-or-data-integrity-failures/a08-software-or-data-integrity-failures.md): a webhook that `unserialize`s the request body, paired with raw-body HMAC verification, a replay window, bounded decoding, and narrow validation.
 - [A08 Symfony example](../../examples/php/symfony/a08-software-or-data-integrity-failures/a08-software-or-data-integrity-failures.md): a webhook that `unserialize`s the request body, paired with raw-body HMAC verification, a replay window, bounded decoding, and narrow validation.
+
+## JavaScript examples
+
+- [A08 Node.js example](../../examples/javascript/node/a08-software-or-data-integrity-failures/a08-software-or-data-integrity-failures.md): an unsigned webhook body and unsafe parsing, paired with raw-body HMAC, replay window, and schema validation.
+- [A08 Next.js example](../../examples/javascript/nextjs/a08-software-or-data-integrity-failures/a08-software-or-data-integrity-failures.md): an unverified webhook or route body in Next.js, paired with HMAC verification, timestamp window, and bounded parsing.
+- [A08 React example](../../examples/javascript/react/a08-software-or-data-integrity-failures/a08-software-or-data-integrity-failures.md): a third-party script without SRI and a `postMessage` without origin checks, paired with SRI and an origin allowlist.
 
 ## Audit checklist
 

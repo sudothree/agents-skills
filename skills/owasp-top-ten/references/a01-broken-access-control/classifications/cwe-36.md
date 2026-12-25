@@ -31,3 +31,6 @@ The request value is used as an absolute path, so the join with the intended roo
 - [Vanilla PHP](../../../examples/php/vanilla/a01-broken-access-control/classifications/cwe-36.md)
 - [Laravel](../../../examples/php/laravel/a01-broken-access-control/classifications/cwe-36.md)
 - [Symfony](../../../examples/php/symfony/a01-broken-access-control/classifications/cwe-36.md)
+- [Node.js](../../../examples/javascript/node/a01-broken-access-control/classifications/cwe-36.md)
+- [Next.js](../../../examples/javascript/nextjs/a01-broken-access-control/classifications/cwe-36.md)
+

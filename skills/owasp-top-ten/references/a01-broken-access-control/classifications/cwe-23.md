@@ -32,3 +32,6 @@ The file path is built from request input that contains `..` segments, so the re
 - [Vanilla PHP](../../../examples/php/vanilla/a01-broken-access-control/classifications/cwe-23.md)
 - [Laravel](../../../examples/php/laravel/a01-broken-access-control/classifications/cwe-23.md)
 - [Symfony](../../../examples/php/symfony/a01-broken-access-control/classifications/cwe-23.md)
+- [Node.js](../../../examples/javascript/node/a01-broken-access-control/classifications/cwe-23.md)
+- [Next.js](../../../examples/javascript/nextjs/a01-broken-access-control/classifications/cwe-23.md)
+

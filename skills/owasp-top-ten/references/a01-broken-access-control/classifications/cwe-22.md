@@ -30,3 +30,6 @@ The application builds a file path from external input and intends to keep it un
 - [Vanilla PHP](../../../examples/php/vanilla/a01-broken-access-control/classifications/cwe-22.md)
 - [Laravel](../../../examples/php/laravel/a01-broken-access-control/classifications/cwe-22.md)
 - [Symfony](../../../examples/php/symfony/a01-broken-access-control/classifications/cwe-22.md)
+- [Node.js](../../../examples/javascript/node/a01-broken-access-control/classifications/cwe-22.md)
+- [Next.js](../../../examples/javascript/nextjs/a01-broken-access-control/classifications/cwe-22.md)
+

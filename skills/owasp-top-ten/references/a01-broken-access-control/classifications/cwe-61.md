@@ -32,3 +32,6 @@ A symbolic link placed in a writable directory redirects a privileged read or wr
 - [Vanilla PHP](../../../examples/php/vanilla/a01-broken-access-control/classifications/cwe-61.md)
 - [Laravel](../../../examples/php/laravel/a01-broken-access-control/classifications/cwe-61.md)
 - [Symfony](../../../examples/php/symfony/a01-broken-access-control/classifications/cwe-61.md)
+- [Node.js](../../../examples/javascript/node/a01-broken-access-control/classifications/cwe-61.md)
+- [Next.js](../../../examples/javascript/nextjs/a01-broken-access-control/classifications/cwe-61.md)
+

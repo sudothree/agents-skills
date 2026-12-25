@@ -32,3 +32,7 @@ The product builds code from externally influenced input and executes it, so the
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-94.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-94.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-94.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-94.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-94.md)
+- [React](../../../examples/javascript/react/a05-injection/classifications/cwe-94.md)
+

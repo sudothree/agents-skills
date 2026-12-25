@@ -30,3 +30,6 @@ The application constructs all or part of an SQL command from externally influen
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-89.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-89.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-89.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-89.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-89.md)
+

@@ -30,3 +30,7 @@ Input reaches a dynamic evaluation primitive, such as `eval`, `exec`, `Function`
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-95.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-95.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-95.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-95.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-95.md)
+- [React](../../../examples/javascript/react/a05-injection/classifications/cwe-95.md)
+

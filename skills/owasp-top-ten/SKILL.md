@@ -1,6 +1,6 @@
 ---
 name: owasp-top-ten
-description: Use when writing, reviewing, or auditing web-facing code such as HTTP handlers, APIs, authorization, authentication, input handling, HTML or template output, file upload, file paths, redirects, sessions and cookies, rate limits, crypto, configuration, dependencies, logging, or error handling, or when asked for an OWASP Top 10:2025 security audit or review.
+description: Use when writing, reviewing, or auditing web-facing code such as HTTP handlers, APIs, authorization, authentication, input handling, HTML or template output, browser UI, file upload, file paths, redirects, sessions and cookies, rate limits, crypto, configuration, dependencies, logging, or error handling, including JavaScript, Node.js, Next.js, and React, or when asked for an OWASP Top 10:2025 security audit or review.
 ---
 
 # OWASP Top 10:2025
@@ -33,7 +33,7 @@ Read the linked category file before editing code that touches a row below, or w
 | [A09 Security Logging and Alerting Failures](references/a09-security-logging-and-alerting-failures/a09-security-logging-and-alerting-failures.md) | Logging code, audit trails, security events, alerts, log encoding, sensitive data in logs, monitoring hooks |
 | [A10 Mishandling of Exceptional Conditions](references/a10-mishandling-of-exceptional-conditions/a10-mishandling-of-exceptional-conditions.md) | Error handling, uncaught exceptions or panics, fail-open defaults, missing parameters, switch defaults, cleanup or rollback, resource limits, request timeouts |
 
-Category references live at `references/{category}/{category}.md`, with CWE classification files at `references/{category}/classifications/cwe-<id>.md`. Category examples live at `examples/<lang>/<category>/<category>.md` (`<lang>` is `go`, `python`, or `php/{vanilla,laravel,symfony}`), with classification examples at `examples/<lang>/<category>/classifications/cwe-<id>.md`. The same category slugs are used in both layouts. The principles and rules are language-neutral; the language notes and examples carry the stack-specific APIs.
+Category references live at `references/{category}/{category}.md`, with CWE classification files at `references/{category}/classifications/cwe-<id>.md`. Category examples live at `examples/<lang>/<category>/<category>.md` (`<lang>` is `go`, `python`, `php/{vanilla,laravel,symfony}`, or `javascript/{node,nextjs,react}`), with classification examples at `examples/<lang>/<category>/classifications/cwe-<id>.md`. The same category slugs are used in both layouts. The principles and rules are language-neutral; the language notes and examples carry the stack-specific APIs.
 
 ## Non-negotiables
 
@@ -53,7 +53,7 @@ Apply these in every change, even when no category file was opened.
 ## During mode
 
 1. Classify the change with the router and read each applicable category file before editing.
-2. Detect the stack from the project manifest: `go.mod`, `requirements.txt` or `pyproject.toml`, or `composer.json` plus `artisan` or `bin/console`. Apply the non-negotiables, the category `## Principles`, and the matching `## Language notes` and example. Adapt the example to the project's conventions; do not copy a snippet across stacks. If no example matches the stack, use the principles and state that no example was applied.
+2. Detect the stack from the project manifest: `go.mod`, `requirements.txt` or `pyproject.toml`, `composer.json` plus `artisan` or `bin/console`, or `package.json` where a `next` dependency means Next.js, `react` without `next` means React, and otherwise Node.js. Apply the non-negotiables, the category `## Principles`, and the matching `## Language notes` and example. Adapt the example to the project's conventions; do not copy a snippet across stacks. If no example matches the stack, use the principles and state that no example was applied.
 3. Run the category's `## During coding checklist` and add the negative-path test it requires.
 4. At completion, report:
 
@@ -65,11 +65,13 @@ Apply these in every change, even when no category file was opened.
 
 The `## During coding checklist` is the minimum. The `## Rules` are the full set.
 
+In During mode, use `## Principles`, `## Rules`, `## During coding checklist`, the matching `## Language notes` subsection, the matching example section, and `## Common mistakes`. Skip `## Audit checklist` and `## CWE coverage`; they are Audit mode material.
+
 ## Audit mode
 
 1. Define scope: files, routes, or the whole repository.
 2. Read each applicable category file and run its audit checklist.
-3. Follow [the audit rubric](references/audit-rubric.md). Every confirmed finding needs `file:line`, quoted evidence, a concrete exploit sentence, and a fix. Use the category's `Classification` table for the CWE and ASVS. If a category-wide control has no mapped CWE, write `CWE not mapped` and `ASVS not mapped`; never invent one. If a finding maps to a CWE that is only in the category's `## CWE coverage` table, use the coverage row's ASVS or `ASVS not mapped`; never invent an ID. Put design observations and needs-verification questions in their own lists without an ID or severity.
+3. Follow [the audit rubric](references/audit-rubric.md). Every confirmed finding needs `file:line`, quoted evidence, a concrete exploit sentence, and a fix. Check the category's `Classification` table first and use it for the CWE and ASVS; use the category's `## CWE coverage` table only when no rule-group row matches the finding. If a category-wide control has no mapped CWE, write `CWE not mapped` and `ASVS not mapped`; never invent one. If a finding maps to a CWE that is only in the category's `## CWE coverage` table, use the coverage row's ASVS or `ASVS not mapped`; never invent an ID. Put design observations and needs-verification questions in their own lists without an ID or severity.
 4. Report in chat only, using the rubric's table, followed by the categories checked with no findings. Do not write a report file unless the user asks.
 5. Report only what the code shows. If evidence is missing, do not report the finding. Do not edit code until the user selects findings to fix.
 

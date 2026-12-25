@@ -138,6 +138,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Laravel uses `DB::transaction`. Symfony uses DBAL transactions.
 - Set request size limits, `max_execution_time`, and client timeouts.
 
+### JavaScript
+
+- Node.js and Next.js reject missing or unknown values by default, catch errors in one top-level handler, and return a generic body with a correlation ID.
+- Check every promise and response, roll back partial work, release resources in `finally` blocks, and set timeouts and body size limits.
+- React wraps routes in an error boundary, checks `response.ok`, guards null values and missing switch defaults, and cleans up effects and subscriptions.
+- Never return `err.stack`, `err.message`, or internal details to the browser.
+
 ## Go example
 
 [A10 Go example](../../examples/go/a10-mishandling-of-exceptional-conditions/a10-mishandling-of-exceptional-conditions.md): a handler that ignores a parse error, fails open in a default branch, and leaks `err.Error()`, paired with strict validation, default deny, a centralized error response, and a checked rollback.
@@ -151,6 +158,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A10 Vanilla PHP example](../../examples/php/vanilla/a10-mishandling-of-exceptional-conditions/a10-mishandling-of-exceptional-conditions.md): a handler that ignores a parse failure, fails open on an unknown mode, and leaks the exception message, paired with strict validation, default deny, a centralized error response, and a checked rollback.
 - [A10 Laravel example](../../examples/php/laravel/a10-mishandling-of-exceptional-conditions/a10-mishandling-of-exceptional-conditions.md): a handler that ignores a parse failure, fails open on an unknown mode, and leaks the exception message, paired with strict validation, default deny, a centralized error response, and a checked rollback.
 - [A10 Symfony example](../../examples/php/symfony/a10-mishandling-of-exceptional-conditions/a10-mishandling-of-exceptional-conditions.md): a handler that ignores a parse failure, fails open on an unknown mode, and leaks the exception message, paired with strict validation, default deny, a centralized error response, and a checked rollback.
+
+## JavaScript examples
+
+- [A10 Node.js example](../../examples/javascript/node/a10-mishandling-of-exceptional-conditions/a10-mishandling-of-exceptional-conditions.md): a fail-open default, ignored parse error, and raw stack trace, paired with strict validation, generic errors, and checked cleanup.
+- [A10 Next.js example](../../examples/javascript/nextjs/a10-mishandling-of-exceptional-conditions/a10-mishandling-of-exceptional-conditions.md): a route handler that returns `err.stack` and ignores a failed parse, paired with strict defaults and a generic error response.
+- [A10 React example](../../examples/javascript/react/a10-mishandling-of-exceptional-conditions/a10-mishandling-of-exceptional-conditions.md): a missing error boundary, ignored `response.ok`, and null state access, paired with a boundary, checked response, and generic UI error.
 
 ## Audit checklist
 

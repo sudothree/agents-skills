@@ -33,3 +33,6 @@ An ASP.NET assembly is compiled or deployed as a debug binary. The `debug` attri
 - [Vanilla PHP](../../../examples/php/vanilla/a02-security-misconfiguration/classifications/cwe-11.md)
 - [Laravel](../../../examples/php/laravel/a02-security-misconfiguration/classifications/cwe-11.md)
 - [Symfony](../../../examples/php/symfony/a02-security-misconfiguration/classifications/cwe-11.md)
+- [Node.js](../../../examples/javascript/node/a02-security-misconfiguration/classifications/cwe-11.md)
+- [Next.js](../../../examples/javascript/nextjs/a02-security-misconfiguration/classifications/cwe-11.md)
+

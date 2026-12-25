@@ -115,6 +115,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Use `DB::transaction` in Laravel or a DBAL transaction with `FOR UPDATE` in Symfony.
 - Re-read the row before commit when two requests can change the same state.
 
+### JavaScript
+
+- Node.js and Next.js compute prices, limits, ownership, and workflow transitions on the server from stored state; never accept client-calculated totals or role flags.
+- Apply rate limits, quotas, and idempotency keys to state-changing endpoints.
+- React UI gating, hidden routes, and client form checks are user experience only and can be bypassed.
+- Model each workflow step with an explicit transition table and reject unknown states.
+
 ## Go example
 
 [A06 Go example](../../examples/go/a06-insecure-design/a06-insecure-design.md): a refund endpoint that trusts a client amount and has no limit, paired with a design that reads the amount from the order, enforces a quota, and requires an idempotency key.
@@ -128,6 +135,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A06 Vanilla PHP example](../../examples/php/vanilla/a06-insecure-design/a06-insecure-design.md): a refund endpoint that trusts a client amount and has no limit, paired with a stored order amount, per-user limiter, ownership check, and idempotency key.
 - [A06 Laravel example](../../examples/php/laravel/a06-insecure-design/a06-insecure-design.md): a refund endpoint that trusts a client amount and has no limit, paired with a stored order amount, per-user limiter, ownership check, and idempotency key.
 - [A06 Symfony example](../../examples/php/symfony/a06-insecure-design/a06-insecure-design.md): a refund endpoint that trusts a client amount and has no limit, paired with a stored order amount, per-user limiter, ownership check, and idempotency key.
+
+## JavaScript examples
+
+- [A06 Node.js example](../../examples/javascript/node/a06-insecure-design/a06-insecure-design.md): a refund endpoint that trusts a client amount and step, paired with stored totals, ownership, limiter, and idempotency.
+- [A06 Next.js example](../../examples/javascript/nextjs/a06-insecure-design/a06-insecure-design.md): a server action that trusts client price and workflow state, paired with server-derived values and transition checks.
+- [A06 React example](../../examples/javascript/react/a06-insecure-design/a06-insecure-design.md): client-only price and role checks, paired with server-owned totals and a note that UI checks are not authorization.
 
 ## Audit checklist
 

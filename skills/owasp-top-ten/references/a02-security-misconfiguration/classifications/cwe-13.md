@@ -33,3 +33,6 @@ An ASP.NET `web.config` or `app.config` file stores a password or a connection s
 - [Vanilla PHP](../../../examples/php/vanilla/a02-security-misconfiguration/classifications/cwe-13.md)
 - [Laravel](../../../examples/php/laravel/a02-security-misconfiguration/classifications/cwe-13.md)
 - [Symfony](../../../examples/php/symfony/a02-security-misconfiguration/classifications/cwe-13.md)
+- [Node.js](../../../examples/javascript/node/a02-security-misconfiguration/classifications/cwe-13.md)
+- [Next.js](../../../examples/javascript/nextjs/a02-security-misconfiguration/classifications/cwe-13.md)
+

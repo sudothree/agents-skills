@@ -121,6 +121,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Avoid floating framework constraints such as `^11` without a lock file.
 - Pin container images by digest, not `php:latest`. Laravel and Symfony follow the same Composer rules.
 
+### JavaScript
+
+- Commit `package-lock.json` and install with `npm ci`; set `save-exact=true` and pin exact versions in `package.json`.
+- Run `npm audit` in CI and reject floating specifiers, branch URLs, or unverified tarballs.
+- Pin third-party CI actions to a full commit SHA and use a read-only token.
+- Node.js, Next.js, and React use the same npm dependency and lockfile rules.
+
 ## Go example
 
 [A03 Go example](../../examples/go/a03-software-supply-chain-failures/a03-software-supply-chain-failures.md): a floating image, unpinned CI action, and unverified module fetch, paired with pinned digest, pinned action SHA, module checksum verification, and a vulnerability scan.
@@ -134,6 +141,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A03 Vanilla PHP example](../../examples/php/vanilla/a03-software-supply-chain-failures/a03-software-supply-chain-failures.md): a `php:latest` image, unlocked Composer install, and unpinned CI actions, paired with digest-pinned images, `composer.lock` installs, `composer audit`, and a non-root runtime.
 - [A03 Laravel example](../../examples/php/laravel/a03-software-supply-chain-failures/a03-software-supply-chain-failures.md): a `php:latest` image, unlocked Composer install, floating framework constraint, and unpinned CI actions, paired with digest-pinned images, `composer.lock` installs, `composer audit`, and a non-root runtime.
 - [A03 Symfony example](../../examples/php/symfony/a03-software-supply-chain-failures/a03-software-supply-chain-failures.md): a `php:latest` image, unlocked Composer install, floating framework constraint, and unpinned CI actions, paired with digest-pinned images, `composer.lock` installs, `composer audit`, and a non-root runtime.
+
+## JavaScript examples
+
+- [A03 Node.js example](../../examples/javascript/node/a03-software-supply-chain-failures/a03-software-supply-chain-failures.md): floating dependencies, an ignored lockfile, and a branch-pinned action, paired with exact pins and `npm ci`.
+- [A03 Next.js example](../../examples/javascript/nextjs/a03-software-supply-chain-failures/a03-software-supply-chain-failures.md): floating Next.js dependencies and an unlocked install, paired with exact versions, lockfile, and pinned actions.
+- [A03 React example](../../examples/javascript/react/a03-software-supply-chain-failures/a03-software-supply-chain-failures.md): floating React and Vite versions with an unpinned CI action, paired with exact pins, lockfile, and audit gate.
 
 ## Audit checklist
 

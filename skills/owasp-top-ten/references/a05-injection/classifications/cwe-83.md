@@ -31,3 +31,7 @@ Input is placed inside an HTML attribute without attribute-context encoding, or 
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-83.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-83.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-83.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-83.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-83.md)
+- [React](../../../examples/javascript/react/a05-injection/classifications/cwe-83.md)
+

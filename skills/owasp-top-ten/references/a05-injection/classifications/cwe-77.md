@@ -31,3 +31,6 @@ Input reaches a command built for an interpreter without neutralization, so the 
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-77.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-77.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-77.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-77.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-77.md)
+

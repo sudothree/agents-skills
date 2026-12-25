@@ -31,3 +31,6 @@ Input becomes an argument that the target program reads as an option, because it
 - [Vanilla PHP](../../../examples/php/vanilla/a05-injection/classifications/cwe-88.md)
 - [Laravel](../../../examples/php/laravel/a05-injection/classifications/cwe-88.md)
 - [Symfony](../../../examples/php/symfony/a05-injection/classifications/cwe-88.md)
+- [Node.js](../../../examples/javascript/node/a05-injection/classifications/cwe-88.md)
+- [Next.js](../../../examples/javascript/nextjs/a05-injection/classifications/cwe-88.md)
+

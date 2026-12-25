@@ -129,6 +129,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Pass `LIBXML_NONET` and avoid loading external entities. Do not use `phpinfo()` in production.
 - Laravel uses `config/app.php` and middleware. Symfony keeps the profiler in the dev environment only.
 
+### JavaScript
+
+- Read debug flags, CORS origins, and security headers from environment configuration in Node.js and Next.js; never echo arbitrary origins.
+- Do not expose secrets or debug switches through `VITE_` or `NEXT_PUBLIC_` variables; those values are bundled into the browser.
+- Set `Content-Security-Policy`, `X-Content-Type-Options`, and cookie `Secure`, `HttpOnly`, and `SameSite` flags in the server response.
+- Keep verbose debug logging and development error detail out of production builds.
+
 ## Go example
 
 [A02 Go example](../../examples/go/a02-security-misconfiguration/a02-security-misconfiguration.md): a server with debug enabled, wildcard CORS, and raw errors, paired with env-driven config, security headers, and a generic error response.
@@ -142,6 +149,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A02 Vanilla PHP example](../../examples/php/vanilla/a02-security-misconfiguration/a02-security-misconfiguration.md): a bootstrap with debug on, wildcard CORS with credentials, and raw errors, paired with env-driven config, security headers, and a generic error handler.
 - [A02 Laravel example](../../examples/php/laravel/a02-security-misconfiguration/a02-security-misconfiguration.md): a Laravel app with debug on, wildcard CORS with credentials, and raw errors, paired with env-driven config, security headers, and a generic error handler.
 - [A02 Symfony example](../../examples/php/symfony/a02-security-misconfiguration/a02-security-misconfiguration.md): a Symfony app with profiler on, wildcard CORS with credentials, and raw errors, paired with env-driven config, security headers, and a generic error handler.
+
+## JavaScript examples
+
+- [A02 Node.js example](../../examples/javascript/node/a02-security-misconfiguration/a02-security-misconfiguration.md): debug mode, wildcard CORS, and raw errors, paired with env config, allowlisted CORS, and security headers.
+- [A02 Next.js example](../../examples/javascript/nextjs/a02-security-misconfiguration/a02-security-misconfiguration.md): a debug flag, wildcard CORS, and leaked stack traces in Next.js, paired with env-driven config and headers.
+- [A02 React example](../../examples/javascript/react/a02-security-misconfiguration/a02-security-misconfiguration.md): a bundled `VITE_` secret and debug flag, paired with public-only config and production-safe defaults.
 
 ## Audit checklist
 

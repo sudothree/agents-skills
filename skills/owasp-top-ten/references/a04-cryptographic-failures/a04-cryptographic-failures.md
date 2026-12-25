@@ -141,6 +141,13 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - Use `hash_equals` for secret comparison.
 - Do not use `md5`, `sha1`, `rand`, or `mt_rand` for security values.
 
+### JavaScript
+
+- Node.js and Next.js use Argon2id for password hashing, `crypto.randomBytes` or `randomUUID` for tokens, and AES-GCM with a random nonce.
+- React uses `crypto.getRandomValues` for browser tokens, never `Math.random`; keep API keys and encryption secrets out of client bundles.
+- Verify TLS certificates by default; never disable `rejectUnauthorized` or set `NODE_TLS_REJECT_UNAUTHORIZED=0`.
+- Read keys from the environment or a secret store, not hardcoded constants or committed `.env` files.
+
 ## Go example
 
 [A04 Go example](../../examples/go/a04-cryptographic-failures/a04-cryptographic-failures.md): a SHA-256 password hash and static IV, paired with salted Argon2id and AES-GCM with a random nonce.
@@ -154,6 +161,12 @@ Rules under `Category-wide controls` have no mapped CWE in this table. In Audit 
 - [A04 Vanilla PHP example](../../examples/php/vanilla/a04-cryptographic-failures/a04-cryptographic-failures.md): an unsalted SHA-256 password hash and static-IV AES-CBC, paired with Argon2id via `password_hash` and XChaCha20-Poly1305 with a random nonce.
 - [A04 Laravel example](../../examples/php/laravel/a04-cryptographic-failures/a04-cryptographic-failures.md): an unsalted SHA-256 password hash and static-IV AES-CBC, paired with Argon2id via `password_hash` and XChaCha20-Poly1305 with a random nonce.
 - [A04 Symfony example](../../examples/php/symfony/a04-cryptographic-failures/a04-cryptographic-failures.md): an unsalted SHA-256 password hash and static-IV AES-CBC, paired with Argon2id via `password_hash` and XChaCha20-Poly1305 with a random nonce.
+
+## JavaScript examples
+
+- [A04 Node.js example](../../examples/javascript/node/a04-cryptographic-failures/a04-cryptographic-failures.md): SHA-256 password hashes and a static AES-CBC IV, paired with Argon2id and AES-GCM with a random nonce.
+- [A04 Next.js example](../../examples/javascript/nextjs/a04-cryptographic-failures/a04-cryptographic-failures.md): weak hashing, a hardcoded key, and a skipped TLS check in Next.js, paired with Argon2id, env keys, and TLS verification.
+- [A04 React example](../../examples/javascript/react/a04-cryptographic-failures/a04-cryptographic-failures.md): `Math.random` tokens and a hardcoded client key, paired with `crypto.getRandomValues` and server-held secrets.
 
 ## Audit checklist
 
